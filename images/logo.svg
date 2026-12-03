@@ -1,0 +1,20 @@
+<!-- AutoNova logo: a glowing hexagon "node" with a spark inside + wordmark (designed for dark backgrounds) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 56" role="img" aria-labelledby="t">
+  <!-- Accessible name -->
+  <title id="t">AutoNova logo</title>
+  <!-- Gradient used by the hexagon outline and the spark -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <!-- Hexagon outline -->
+  <path d="M28 4 L47 15 L47 37 L28 48 L9 37 L9 15 Z" fill="#0b1226" stroke="url(#g)" stroke-width="3"/>
+  <!-- Spark / automation bolt in the middle -->
+  <path d="M30 14 L21 28 L28 28 L25 40 L35 24 L28 24 Z" fill="url(#g)"/>
+  <!-- Wordmark: AUTO in white, NOVA in gradient colour -->
+  <text x="58" y="34" font-family="'Segoe UI', Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="2" fill="#e6edf7">AUTO<tspan fill="#22d3ee">NOVA</tspan></text>
+  <!-- Small descriptor -->
+  <text x="59" y="48" font-family="ui-monospace, Consolas, monospace" font-size="9" letter-spacing="3" fill="#9fb0c8">AI AUTOMATION LAB</text>
+</svg>

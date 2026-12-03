@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!-- HTML5 document type: tells the browser to use modern standards mode. -->
+<html lang="en">
+<!-- lang="en": screen readers use the correct pronunciation. -->
+<head>
+  <!-- UTF-8 supports English, Chinese characters and the yuan sign. -->
+  <meta charset="utf-8">
+  <!-- Responsive: page width follows the device width. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Unique title for every page. -->
+  <title>Dashboard · AutoNova</title>
+  <!-- Description for search engines. -->
+  <meta name="description" content="Saved analyses and flows with a savings chart and CSV export.">
+  <!-- Open Graph tags: how the page looks when shared. -->
+  <meta property="og:title" content="Dashboard · AutoNova">
+  <meta property="og:description" content="Saved analyses and flows with a savings chart and CSV export.">
+  <meta property="og:type" content="website">
+  <!-- Colour of the browser bar on phones. -->
+  <meta name="theme-color" content="#050816">
+  <!-- Favicon. -->
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <!-- The ONE shared stylesheet. -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<!-- data-root tells assistant.js where the pages folder is relative to this page. -->
+<body data-root="../">
+  <!-- Skip link: keyboard users jump to the main content. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- SHARED HEADER: identical on every page. -->
+  <header class="site-header">
+    <div class="wrap header-row">
+      <!-- Logo link to the home page. -->
+      <a class="brand" href="../index.html"><img src="../images/logo.svg" alt="AutoNova, home page" width="250" height="56"></a>
+      <!-- Tools: accent colour swatches, effects switch, menu button (phones). -->
+      <div class="header-tools">
+        <!-- Group of three toggle buttons; aria-pressed shows which colour is active (set by main.js). -->
+        <div class="swatches" role="group" aria-label="Accent colour">
+          <button class="swatch" type="button" data-accent="cyan" aria-pressed="true" aria-label="Cyan accent"></button>
+          <button class="swatch" type="button" data-accent="violet" aria-pressed="false" aria-label="Violet accent"></button>
+          <button class="swatch" type="button" data-accent="lime" aria-pressed="false" aria-label="Lime accent"></button>
+        </div>
+        <!-- Effects switch: turns animations and the particle background on or off. -->
+        <button class="icon-btn effects-toggle" type="button" aria-pressed="true">Effects: On</button>
+        <!-- Menu button: shown on small screens only. -->
+        <button class="icon-btn menu-toggle" type="button" aria-controls="nav-list" aria-expanded="false">Menu</button>
+      </div>
+      <!-- Main navigation. -->
+      <nav class="main-nav" aria-label="Main">
+        <ul id="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="library.html">Library</a></li>
+          <li><a href="analyzer.html">AI Analyzer</a></li>
+          <li><a href="builder.html">Builder</a></li>
+          <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
+          <li><a href="contact.html">Book a demo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <!-- Breadcrumb trail. -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li aria-current="page">Dashboard</li></ol></nav>
+      <p class="eyebrow">Impact dashboard</p>
+      <h1>Your <span class="grad">automation</span> impact</h1>
+      <p class="lead">Analyses and flows you saved are stored in this browser only. Nothing is uploaded.</p>
+      <div class="grid-3" id="stats"></div>
+
+      <h2>Monthly savings per analysis</h2>
+      <div class="panel">
+        <!-- role="img" + aria-label: the table below contains the same data for screen readers. -->
+        <svg id="chart" viewBox="0 0 640 260" role="img" aria-label="Bar chart of money saved per month for each saved analysis. The same data is in the table below." hidden></svg>
+        <p class="notice" id="chart-empty">No data yet. Run an analysis and press <em>Save to dashboard</em>.</p>
+      </div>
+
+      <h2>Saved analyses</h2>
+      <p class="notice" id="analyses-empty">Nothing saved yet. <a href="analyzer.html">Open the AI Analyzer</a>.</p>
+      <div class="table-scroll" id="table-wrap" hidden>
+        <table>
+          <caption class="visually-hidden">Saved analyses</caption>
+          <thead><tr><th scope="col">ID</th><th scope="col">Top match</th><th scope="col" class="num">Hours/mo</th><th scope="col" class="num">¥/mo</th><th scope="col" class="num">Payback</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+          <tbody id="analyses-body"></tbody>
+        </table>
+      </div>
+
+      <h2>Saved flows</h2>
+      <p class="notice" id="flows-empty">No saved flows yet. <a href="builder.html">Open the Builder</a>.</p>
+      <ul class="list-plain" id="flows-list"></ul>
+
+      <div class="btn-row"><button class="btn" type="button" id="export-csv">Export analyses as CSV</button><button class="btn" type="button" id="clear-all">Delete all saved data</button></div>
+    </div>
+  </main>
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-cols">
+      <div>
+        <h2>AutoNova</h2>
+        <p>An imagined AI automation lab. This is a Web Programming course project. The smart features are rule-based and run only in your browser; all companies and numbers are sample data.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="library.html">Automation library</a></li>
+          <li><a href="analyzer.html">AI analyzer</a></li>
+          <li><a href="builder.html">Workflow builder</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Created by</h2>
+        <p>AHMMED MD KAIUM<br>Student ID 2025510423<br>Software Engineering, Class 2551801<br>© <span id="year">2026</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts at the end with defer. Order: shared data, shared behaviour, assistant widget, page script. -->
+  <script src="../js/data.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/assistant.js" defer></script>
+  <script src="../js/dashboard.js" defer></script>
+</body>
+</html>

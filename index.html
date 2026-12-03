@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<!-- HTML5 document type: tells the browser to use modern standards mode. -->
+<html lang="en">
+<!-- lang="en": screen readers use the correct pronunciation. -->
+<head>
+  <!-- UTF-8 supports English, Chinese characters and the yuan sign. -->
+  <meta charset="utf-8">
+  <!-- Responsive: page width follows the device width. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Unique title for every page. -->
+  <title>AI automation for small teams · AutoNova</title>
+  <!-- Description for search engines. -->
+  <meta name="description" content="AutoNova: analyse repetitive work, browse automation templates and simulate workflows in your browser.">
+  <!-- Open Graph tags: how the page looks when shared. -->
+  <meta property="og:title" content="AI automation for small teams · AutoNova">
+  <meta property="og:description" content="AutoNova: analyse repetitive work, browse automation templates and simulate workflows in your browser.">
+  <meta property="og:type" content="website">
+  <!-- Colour of the browser bar on phones. -->
+  <meta name="theme-color" content="#050816">
+  <!-- Favicon. -->
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!-- The ONE shared stylesheet. -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Structured data (JSON-LD): helps search engines understand the page. -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"AutoNova","description":"Imagined AI automation lab (course project).","applicationCategory":"BusinessApplication"}
+  </script>
+</head>
+<!-- data-root tells assistant.js where the pages folder is relative to this page. -->
+<body data-root="">
+  <!-- Skip link: keyboard users jump to the main content. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- SHARED HEADER: identical on every page. -->
+  <header class="site-header">
+    <div class="wrap header-row">
+      <!-- Logo link to the home page. -->
+      <a class="brand" href="index.html"><img src="images/logo.svg" alt="AutoNova, home page" width="250" height="56"></a>
+      <!-- Tools: accent colour swatches, effects switch, menu button (phones). -->
+      <div class="header-tools">
+        <!-- Group of three toggle buttons; aria-pressed shows which colour is active (set by main.js). -->
+        <div class="swatches" role="group" aria-label="Accent colour">
+          <button class="swatch" type="button" data-accent="cyan" aria-pressed="true" aria-label="Cyan accent"></button>
+          <button class="swatch" type="button" data-accent="violet" aria-pressed="false" aria-label="Violet accent"></button>
+          <button class="swatch" type="button" data-accent="lime" aria-pressed="false" aria-label="Lime accent"></button>
+        </div>
+        <!-- Effects switch: turns animations and the particle background on or off. -->
+        <button class="icon-btn effects-toggle" type="button" aria-pressed="true">Effects: On</button>
+        <!-- Menu button: shown on small screens only. -->
+        <button class="icon-btn menu-toggle" type="button" aria-controls="nav-list" aria-expanded="false">Menu</button>
+      </div>
+      <!-- Main navigation. -->
+      <nav class="main-nav" aria-label="Main">
+        <ul id="nav-list">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="pages/library.html">Library</a></li>
+          <li><a href="pages/analyzer.html">AI Analyzer</a></li>
+          <li><a href="pages/builder.html">Builder</a></li>
+          <li><a href="pages/dashboard.html">Dashboard</a></li>
+          <li><a href="pages/contact.html">Book a demo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <!-- HERO: names the organisation, audience and purpose immediately. -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-text">
+          <p class="eyebrow">AI automation lab · course project</p>
+          <h1 id="hero-title">Automation that <span class="grad" id="typed" aria-hidden="true">answers your customer emails</span><span class="cursor" aria-hidden="true"></span></h1>
+          <!-- The full list of phrases for screen readers (the typed text is hidden from them). -->
+          <p class="visually-hidden">Automation that answers your customer emails, chases unpaid invoices, writes your weekly report, screens job applications and fills your spreadsheets.</p>
+          <p class="lead">AutoNova helps small teams find the boring work a computer can do. Describe a task, get smart automation suggestions with savings, then build and test the workflow in a live simulator.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="pages/analyzer.html">Analyze my task</a>
+            <a class="btn" href="pages/library.html">Browse the library</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <svg class="orb" viewBox="0 0 300 300" role="img" aria-labelledby="orb-t">
+            <!-- Accessible description of the decorative orb. -->
+            <title id="orb-t">Animated glowing AI core with orbiting nodes</title>
+            <defs>
+              <radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.35" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0.2"/></radialGradient>
+            </defs>
+            <!-- Outer ring rotating clockwise (CSS animation .ring1) with three nodes. -->
+            <g class="ring1"><circle cx="150" cy="150" r="130" fill="none" stroke="#22d3ee" stroke-opacity="0.5" stroke-dasharray="4 10"/><circle cx="150" cy="20" r="7" fill="#22d3ee"/><circle cx="263" cy="215" r="6" fill="#f472b6"/><circle cx="37" cy="215" r="6" fill="#a78bfa"/></g>
+            <!-- Inner ring rotating the other way (.ring2). -->
+            <g class="ring2"><circle cx="150" cy="150" r="92" fill="none" stroke="#a78bfa" stroke-opacity="0.6" stroke-dasharray="2 8"/><circle cx="150" cy="58" r="5" fill="#a78bfa"/><circle cx="230" cy="196" r="5" fill="#22d3ee"/></g>
+            <!-- Pulsing core. -->
+            <circle class="core" cx="150" cy="150" r="52" fill="url(#core)"/>
+            <path d="M156 118 L136 154 L151 154 L144 184 L168 144 L153 144 Z" fill="#050816" opacity="0.8"/>
+          </svg>
+        </div>
+      </section>
+      <!-- The wrapper clips the 3D-rotated grid so it cannot make the page scroll sideways. -->
+      <div class="floor-clip" aria-hidden="true"><div class="grid-floor"></div></div>
+
+      <!-- STATS: values come from the data file (home.js). -->
+      <ul class="stats" aria-label="Lab facts">
+        <li class="reveal-me"><div class="stat"><strong data-fact="templates">10</strong><span>automation templates</span></div></li>
+        <li class="reveal-me"><div class="stat"><strong data-fact="steps">16</strong><span>workflow building blocks</span></div></li>
+        <li class="reveal-me"><div class="stat"><strong>&lt; 3 s</strong><span>to analyse a task</span></div></li>
+        <li class="reveal-me"><div class="stat"><strong>0</strong><span>bytes sent to a server</span></div></li>
+      </ul>
+
+      <!-- FOUR TOOLS: cards that link to pages. Some links use fragments (#...) that jump to a highlighted section. -->
+      <section aria-labelledby="tools-title">
+        <p class="eyebrow">The toolkit</p>
+        <h2 id="tools-title" style="margin-top:0">Four smart tools in one lab</h2>
+        <ul class="card-list">
+          <li class="card reveal-me"><h3>AI Analyzer</h3><p>Describe a task in plain English. Get matching automations, hours saved, payback time and a 12-month benefit.</p><a class="btn btn--primary" href="pages/analyzer.html#how">Analyze a task</a></li>
+          <li class="card reveal-me"><h3>Workflow Builder</h3><p>Choose a trigger, add steps, reorder them and watch a live simulation in a terminal.</p><a class="btn btn--primary" href="pages/builder.html#simulator">Run a simulation</a></li>
+          <li class="card reveal-me"><h3>Automation Library</h3><p>Ten ready templates with live search, filters and sorting. Share a filtered view by link.</p><a class="btn btn--primary" href="pages/library.html">Open the library</a></li>
+          <li class="card reveal-me"><h3>Impact Dashboard</h3><p>Your saved analyses and flows with a chart, CSV export and delete controls.</p><a class="btn btn--primary" href="pages/dashboard.html">Open the dashboard</a></li>
+        </ul>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section aria-labelledby="how-title">
+        <p class="eyebrow">Workflow</p>
+        <h2 id="how-title" style="margin-top:0">From idea to simulation in four steps</h2>
+        <ol class="steps">
+          <li class="reveal-me"><strong>Describe.</strong> Tell the analyser what your team repeats.</li>
+          <li class="reveal-me"><strong>Compare.</strong> See ranked templates with a confidence bar.</li>
+          <li class="reveal-me"><strong>Build.</strong> Open a template in the builder and adjust its steps.</li>
+          <li class="reveal-me"><strong>Book.</strong> Send your analysis with a demo request.</li>
+        </ol>
+      </section>
+
+      <!-- FEATURED TEMPLATES: start the connected service (query string ?flow=). -->
+      <section aria-labelledby="feat-title">
+        <p class="eyebrow">Popular</p>
+        <h2 id="feat-title" style="margin-top:0">Templates teams start with</h2>
+        <ul class="card-list">
+          <li class="card card--featured reveal-me"><h3>Smart Invoice Chaser</h3><p class="meta"><span class="badge badge--accent">Finance</span><span class="badge">Easy</span></p><p>Reads incoming invoices, logs them and warns the team about big or late payments.</p><a class="btn btn--primary" href="pages/template.html?flow=invoice-chaser">Open template: Invoice Chaser</a></li>
+          <li class="card card--featured reveal-me"><h3>Support Inbox Triage</h3><p class="meta"><span class="badge badge--accent">Support</span><span class="badge">Medium</span></p><p>Sorts customer messages by topic, summarises them and drafts a first reply.</p><a class="btn btn--primary" href="pages/template.html?flow=support-triage">Open template: Support Triage</a></li>
+          <li class="card card--featured reveal-me"><h3>Meeting Notes Assistant</h3><p class="meta"><span class="badge badge--accent">Operations</span><span class="badge">Easy</span></p><p>Turns meeting notes into a summary and action tasks.</p><a class="btn btn--primary" href="pages/template.html?flow=meeting-notes">Open template: Meeting Notes</a></li>
+        </ul>
+      </section>
+
+      <!-- HONEST AI SECTION: explains what the "AI" really is. -->
+      <section class="panel reveal-me" aria-labelledby="honest-title">
+        <p class="eyebrow">Transparency</p>
+        <h2 id="honest-title" style="margin-top:0">What “AI” means on this site</h2>
+        <p>The smart features use a <strong>rule-based text analyser</strong>: it looks for keywords in your description, scores every template and calculates savings with transparent formulas. It does not use a large language model, and nothing you type leaves your browser. In a real product the same pages could call an AI service; the interface and logic would stay the same.</p>
+      </section>
+    </div>
+  </main>
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-cols">
+      <div>
+        <h2>AutoNova</h2>
+        <p>An imagined AI automation lab. This is a Web Programming course project. The smart features are rule-based and run only in your browser; all companies and numbers are sample data.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="pages/library.html">Automation library</a></li>
+          <li><a href="pages/analyzer.html">AI analyzer</a></li>
+          <li><a href="pages/builder.html">Workflow builder</a></li>
+          <li><a href="pages/dashboard.html">Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Created by</h2>
+        <p>AHMMED MD KAIUM<br>Student ID 2025510423<br>Software Engineering, Class 2551801<br>© <span id="year">2026</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts at the end with defer. Order: shared data, shared behaviour, assistant widget, page script. -->
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/assistant.js" defer></script>
+  <script src="js/home.js" defer></script>
+</body>
+</html>

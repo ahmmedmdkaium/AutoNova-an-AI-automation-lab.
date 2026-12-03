@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!-- HTML5 document type: tells the browser to use modern standards mode. -->
+<html lang="en">
+<!-- lang="en": screen readers use the correct pronunciation. -->
+<head>
+  <!-- UTF-8 supports English, Chinese characters and the yuan sign. -->
+  <meta charset="utf-8">
+  <!-- Responsive: page width follows the device width. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Unique title for every page. -->
+  <title>Template · AutoNova</title>
+  <!-- Description for search engines. -->
+  <meta name="description" content="Workflow steps, tools and savings of one automation template.">
+  <!-- Open Graph tags: how the page looks when shared. -->
+  <meta property="og:title" content="Template · AutoNova">
+  <meta property="og:description" content="Workflow steps, tools and savings of one automation template.">
+  <meta property="og:type" content="website">
+  <!-- Colour of the browser bar on phones. -->
+  <meta name="theme-color" content="#050816">
+  <!-- Favicon. -->
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <!-- The ONE shared stylesheet. -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<!-- data-root tells assistant.js where the pages folder is relative to this page. -->
+<body data-root="../">
+  <!-- Skip link: keyboard users jump to the main content. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- SHARED HEADER: identical on every page. -->
+  <header class="site-header">
+    <div class="wrap header-row">
+      <!-- Logo link to the home page. -->
+      <a class="brand" href="../index.html"><img src="../images/logo.svg" alt="AutoNova, home page" width="250" height="56"></a>
+      <!-- Tools: accent colour swatches, effects switch, menu button (phones). -->
+      <div class="header-tools">
+        <!-- Group of three toggle buttons; aria-pressed shows which colour is active (set by main.js). -->
+        <div class="swatches" role="group" aria-label="Accent colour">
+          <button class="swatch" type="button" data-accent="cyan" aria-pressed="true" aria-label="Cyan accent"></button>
+          <button class="swatch" type="button" data-accent="violet" aria-pressed="false" aria-label="Violet accent"></button>
+          <button class="swatch" type="button" data-accent="lime" aria-pressed="false" aria-label="Lime accent"></button>
+        </div>
+        <!-- Effects switch: turns animations and the particle background on or off. -->
+        <button class="icon-btn effects-toggle" type="button" aria-pressed="true">Effects: On</button>
+        <!-- Menu button: shown on small screens only. -->
+        <button class="icon-btn menu-toggle" type="button" aria-controls="nav-list" aria-expanded="false">Menu</button>
+      </div>
+      <!-- Main navigation. -->
+      <nav class="main-nav" aria-label="Main">
+        <ul id="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="library.html" aria-current="page">Library</a></li>
+          <li><a href="analyzer.html">AI Analyzer</a></li>
+          <li><a href="builder.html">Builder</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="contact.html">Book a demo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="library.html">Library</a></li><li aria-current="page" id="crumb">Template</li></ol></nav>
+      <!-- CONTENT filled by template.js from ?flow= -->
+      <div id="content" hidden>
+        <p class="eyebrow">Automation template</p>
+        <h1 id="t-name">Template</h1>
+        <p class="lead" id="t-summary"></p>
+        <p class="meta" id="t-meta"></p>
+        <div class="two-col">
+          <section class="panel" aria-labelledby="desc-title"><h2 id="desc-title" style="margin-top:0">What it does</h2><p id="t-description"></p><h3>Connects</h3><ul id="t-tools"></ul></section>
+          <!-- id="steps" is a fragment target: template.html?flow=x#steps highlights this panel. -->
+          <section class="panel target-section" id="steps" aria-labelledby="steps-title"><h2 id="steps-title" style="margin-top:0">Workflow steps</h2><ol id="t-steps"></ol></section>
+        </div>
+        <h2>Words the analyser listens for</h2>
+        <p id="t-keywords"></p>
+        <!-- NEXT STEPS of the connected service (same id travels to each page). -->
+        <div class="btn-row">
+          <a class="btn btn--primary" id="builder-link" href="builder.html">Open in the builder</a>
+          <a class="btn" id="analyzer-link" href="analyzer.html">Analyze my own task</a>
+          <a class="btn" id="demo-link" href="contact.html">Book a demo</a>
+        </div>
+        <nav aria-label="Other templates" class="btn-row"><a class="btn btn--small" id="prev-link" href="library.html">← Previous</a><a class="btn btn--small" id="next-link" href="library.html">Next →</a></nav>
+      </div>
+      <!-- FALLBACK for a missing or unknown id. -->
+      <div id="missing" hidden>
+        <h1>Choose a template</h1>
+        <p class="lead">This page needs a template to show, but the address did not name one we know.</p>
+        <a class="btn btn--primary" href="library.html">Go to the library and choose a template</a>
+      </div>
+    </div>
+  </main>
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-cols">
+      <div>
+        <h2>AutoNova</h2>
+        <p>An imagined AI automation lab. This is a Web Programming course project. The smart features are rule-based and run only in your browser; all companies and numbers are sample data.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="library.html">Automation library</a></li>
+          <li><a href="analyzer.html">AI analyzer</a></li>
+          <li><a href="builder.html">Workflow builder</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Created by</h2>
+        <p>AHMMED MD KAIUM<br>Student ID 2025510423<br>Software Engineering, Class 2551801<br>© <span id="year">2026</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts at the end with defer. Order: shared data, shared behaviour, assistant widget, page script. -->
+  <script src="../js/data.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/assistant.js" defer></script>
+  <script src="../js/template.js" defer></script>
+</body>
+</html>

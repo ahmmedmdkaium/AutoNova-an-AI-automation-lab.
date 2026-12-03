@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- HTML5 document type: tells the browser to use modern standards mode. -->
+<html lang="en">
+<!-- lang="en": screen readers use the correct pronunciation. -->
+<head>
+  <!-- UTF-8 supports English, Chinese characters and the yuan sign. -->
+  <meta charset="utf-8">
+  <!-- Responsive: page width follows the device width. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Unique title for every page. -->
+  <title>Workflow builder · AutoNova</title>
+  <!-- Description for search engines. -->
+  <meta name="description" content="Design an automation workflow and run a live simulation.">
+  <!-- Open Graph tags: how the page looks when shared. -->
+  <meta property="og:title" content="Workflow builder · AutoNova">
+  <meta property="og:description" content="Design an automation workflow and run a live simulation.">
+  <meta property="og:type" content="website">
+  <!-- Colour of the browser bar on phones. -->
+  <meta name="theme-color" content="#050816">
+  <!-- Favicon. -->
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <!-- The ONE shared stylesheet. -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<!-- data-root tells assistant.js where the pages folder is relative to this page. -->
+<body data-root="../">
+  <!-- Skip link: keyboard users jump to the main content. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- SHARED HEADER: identical on every page. -->
+  <header class="site-header">
+    <div class="wrap header-row">
+      <!-- Logo link to the home page. -->
+      <a class="brand" href="../index.html"><img src="../images/logo.svg" alt="AutoNova, home page" width="250" height="56"></a>
+      <!-- Tools: accent colour swatches, effects switch, menu button (phones). -->
+      <div class="header-tools">
+        <!-- Group of three toggle buttons; aria-pressed shows which colour is active (set by main.js). -->
+        <div class="swatches" role="group" aria-label="Accent colour">
+          <button class="swatch" type="button" data-accent="cyan" aria-pressed="true" aria-label="Cyan accent"></button>
+          <button class="swatch" type="button" data-accent="violet" aria-pressed="false" aria-label="Violet accent"></button>
+          <button class="swatch" type="button" data-accent="lime" aria-pressed="false" aria-label="Lime accent"></button>
+        </div>
+        <!-- Effects switch: turns animations and the particle background on or off. -->
+        <button class="icon-btn effects-toggle" type="button" aria-pressed="true">Effects: On</button>
+        <!-- Menu button: shown on small screens only. -->
+        <button class="icon-btn menu-toggle" type="button" aria-controls="nav-list" aria-expanded="false">Menu</button>
+      </div>
+      <!-- Main navigation. -->
+      <nav class="main-nav" aria-label="Main">
+        <ul id="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="library.html">Library</a></li>
+          <li><a href="analyzer.html">AI Analyzer</a></li>
+          <li><a href="builder.html" aria-current="page">Builder</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="contact.html">Book a demo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <!-- Breadcrumb trail. -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li aria-current="page">Builder</li></ol></nav>
+      <p class="eyebrow">Workflow builder</p>
+      <h1>Build and <span class="grad">simulate</span> a workflow</h1>
+      <p class="lead">Pick a trigger, add steps, reorder them with the buttons, then run a live simulation with a sample event.</p>
+      <p id="carried" class="hint" role="status"></p>
+      <div class="two-col">
+        <!-- LEFT: controls and step list -->
+        <section class="panel" aria-labelledby="edit-title">
+          <h2 id="edit-title" style="margin-top:0">1. Design the flow</h2>
+          <div class="field"><label for="trigger">Trigger (what starts the flow)</label><select id="trigger"></select></div>
+          <div class="field"><label for="add-select">Add a step</label><select id="add-select"></select></div>
+          <button class="btn" type="button" id="add-btn">Add step</button>
+          <!-- Shared error message for the builder controls. -->
+          <p class="error" id="builder-error" role="alert" hidden></p>
+          <!-- The list of steps; each has move/remove buttons. -->
+          <ol class="step-list" id="step-list" aria-label="Workflow steps"></ol>
+          <div class="field"><label for="flow-name">Flow name</label><input type="text" id="flow-name" maxlength="40" autocomplete="off"></div>
+          <div class="btn-row">
+            <button class="btn" type="button" id="save-btn">Save flow</button>
+            <button class="btn" type="button" id="export-btn">Export JSON</button>
+            <button class="btn" type="button" id="reset-btn">Reset</button>
+          </div>
+        </section>
+        <!-- RIGHT: diagram -->
+        <section class="panel" aria-labelledby="diagram-title">
+          <h2 id="diagram-title" style="margin-top:0">Flow diagram</h2>
+          <!-- Decorative drawing: the list on the left is the accessible version of the same information. -->
+          <svg id="flow-svg" class="flow-svg" viewBox="0 0 320 70" aria-hidden="true"></svg>
+        </section>
+      </div>
+
+      <!-- Fragment target: builder.html#simulator highlights this panel. -->
+      <section class="panel target-section" id="simulator" aria-labelledby="sim-title" style="margin-top:1.5rem">
+        <h2 id="sim-title" style="margin-top:0">2. Run the simulation</h2>
+        <div class="filter-bar">
+          <div class="field"><label for="sample">Sample event</label><select id="sample"></select></div>
+          <button class="btn btn--primary" type="button" id="run-btn">▶ Run simulation</button>
+        </div>
+        <p class="hint">The simulation uses rule-based text analysis on the sample. Nothing is really sent anywhere.</p>
+        <!-- Terminal log: role="log" lets screen readers announce new lines. -->
+        <div class="terminal" id="log" role="log" aria-live="polite" aria-label="Simulation log"></div>
+      </section>
+    </div>
+  </main>
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-cols">
+      <div>
+        <h2>AutoNova</h2>
+        <p>An imagined AI automation lab. This is a Web Programming course project. The smart features are rule-based and run only in your browser; all companies and numbers are sample data.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="library.html">Automation library</a></li>
+          <li><a href="analyzer.html">AI analyzer</a></li>
+          <li><a href="builder.html">Workflow builder</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Created by</h2>
+        <p>AHMMED MD KAIUM<br>Student ID 2025510423<br>Software Engineering, Class 2551801<br>© <span id="year">2026</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts at the end with defer. Order: shared data, shared behaviour, assistant widget, page script. -->
+  <script src="../js/data.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/assistant.js" defer></script>
+  <script src="../js/builder.js" defer></script>
+</body>
+</html>

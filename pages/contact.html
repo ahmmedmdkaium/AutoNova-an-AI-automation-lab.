@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!-- HTML5 document type: tells the browser to use modern standards mode. -->
+<html lang="en">
+<!-- lang="en": screen readers use the correct pronunciation. -->
+<head>
+  <!-- UTF-8 supports English, Chinese characters and the yuan sign. -->
+  <meta charset="utf-8">
+  <!-- Responsive: page width follows the device width. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Unique title for every page. -->
+  <title>Book a demo · AutoNova</title>
+  <!-- Description for search engines. -->
+  <meta name="description" content="Book a free 20-minute automation demo and attach your analysis.">
+  <!-- Open Graph tags: how the page looks when shared. -->
+  <meta property="og:title" content="Book a demo · AutoNova">
+  <meta property="og:description" content="Book a free 20-minute automation demo and attach your analysis.">
+  <meta property="og:type" content="website">
+  <!-- Colour of the browser bar on phones. -->
+  <meta name="theme-color" content="#050816">
+  <!-- Favicon. -->
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <!-- The ONE shared stylesheet. -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<!-- data-root tells assistant.js where the pages folder is relative to this page. -->
+<body data-root="../">
+  <!-- Skip link: keyboard users jump to the main content. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- SHARED HEADER: identical on every page. -->
+  <header class="site-header">
+    <div class="wrap header-row">
+      <!-- Logo link to the home page. -->
+      <a class="brand" href="../index.html"><img src="../images/logo.svg" alt="AutoNova, home page" width="250" height="56"></a>
+      <!-- Tools: accent colour swatches, effects switch, menu button (phones). -->
+      <div class="header-tools">
+        <!-- Group of three toggle buttons; aria-pressed shows which colour is active (set by main.js). -->
+        <div class="swatches" role="group" aria-label="Accent colour">
+          <button class="swatch" type="button" data-accent="cyan" aria-pressed="true" aria-label="Cyan accent"></button>
+          <button class="swatch" type="button" data-accent="violet" aria-pressed="false" aria-label="Violet accent"></button>
+          <button class="swatch" type="button" data-accent="lime" aria-pressed="false" aria-label="Lime accent"></button>
+        </div>
+        <!-- Effects switch: turns animations and the particle background on or off. -->
+        <button class="icon-btn effects-toggle" type="button" aria-pressed="true">Effects: On</button>
+        <!-- Menu button: shown on small screens only. -->
+        <button class="icon-btn menu-toggle" type="button" aria-controls="nav-list" aria-expanded="false">Menu</button>
+      </div>
+      <!-- Main navigation. -->
+      <nav class="main-nav" aria-label="Main">
+        <ul id="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="library.html">Library</a></li>
+          <li><a href="analyzer.html">AI Analyzer</a></li>
+          <li><a href="builder.html">Builder</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="contact.html" aria-current="page">Book a demo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <!-- Breadcrumb trail. -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li aria-current="page">Book a demo</li></ol></nav>
+      <p class="eyebrow">Free demo</p>
+      <h1>Book a <span class="grad">20-minute</span> demo</h1>
+      <p class="lead">Tell us what you want to automate. If you came from the analyzer or a template, it is attached automatically.</p>
+      <p id="carried" class="hint" role="status"></p>
+      <form class="panel" id="contact-form" novalidate>
+        <div class="field"><label for="name">Your name</label><input type="text" id="name" autocomplete="name" aria-describedby="name-error"><p class="error" id="name-error" hidden></p></div>
+        <div class="field"><label for="email">Email address</label><input type="email" id="email" autocomplete="email" aria-describedby="email-error"><p class="error" id="email-error" hidden></p></div>
+        <div class="field"><label for="company">Company (optional)</label><input type="text" id="company" autocomplete="organization"></div>
+        <div class="field"><label for="interest">What are you interested in?</label><select id="interest"></select></div>
+        <div class="field"><label for="date">Preferred demo date</label><input type="date" id="date" aria-describedby="date-error"><p class="error" id="date-error" hidden></p></div>
+        <div class="field"><label for="message">Your goal</label><textarea id="message" rows="5" maxlength="500" aria-describedby="counter message-error"></textarea><p class="hint" id="counter"></p><p class="error" id="message-error" hidden></p></div>
+        <div class="field"><label style="font-weight:400"><input type="checkbox" id="consent" aria-describedby="consent-error"> I agree that AutoNova may contact me about this request.</label><p class="error" id="consent-error" hidden></p></div>
+        <button class="btn btn--primary" type="submit">Send request</button>
+      </form>
+      <!-- LOCAL CONFIRMATION -->
+      <section class="result" id="confirm" tabindex="-1" aria-labelledby="confirm-title" hidden>
+        <h2 id="confirm-title" style="margin-top:0">Request recorded</h2>
+        <p id="confirm-text"></p>
+        <div class="btn-row"><a class="btn" id="download-link" href="#" download="request.txt">Download my request (.txt)</a><a class="btn" href="library.html">Keep browsing templates</a></div>
+      </section>
+    </div>
+  </main>
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-cols">
+      <div>
+        <h2>AutoNova</h2>
+        <p>An imagined AI automation lab. This is a Web Programming course project. The smart features are rule-based and run only in your browser; all companies and numbers are sample data.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="library.html">Automation library</a></li>
+          <li><a href="analyzer.html">AI analyzer</a></li>
+          <li><a href="builder.html">Workflow builder</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Created by</h2>
+        <p>AHMMED MD KAIUM<br>Student ID 2025510423<br>Software Engineering, Class 2551801<br>© <span id="year">2026</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts at the end with defer. Order: shared data, shared behaviour, assistant widget, page script. -->
+  <script src="../js/data.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/assistant.js" defer></script>
+  <script src="../js/contact.js" defer></script>
+</body>
+</html>

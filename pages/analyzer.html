@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- HTML5 document type: tells the browser to use modern standards mode. -->
+<html lang="en">
+<!-- lang="en": screen readers use the correct pronunciation. -->
+<head>
+  <!-- UTF-8 supports English, Chinese characters and the yuan sign. -->
+  <meta charset="utf-8">
+  <!-- Responsive: page width follows the device width. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Unique title for every page. -->
+  <title>AI Analyzer · AutoNova</title>
+  <!-- Description for search engines. -->
+  <meta name="description" content="Describe a repetitive task and get automation suggestions, savings and payback time.">
+  <!-- Open Graph tags: how the page looks when shared. -->
+  <meta property="og:title" content="AI Analyzer · AutoNova">
+  <meta property="og:description" content="Describe a repetitive task and get automation suggestions, savings and payback time.">
+  <meta property="og:type" content="website">
+  <!-- Colour of the browser bar on phones. -->
+  <meta name="theme-color" content="#050816">
+  <!-- Favicon. -->
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <!-- The ONE shared stylesheet. -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<!-- data-root tells assistant.js where the pages folder is relative to this page. -->
+<body data-root="../">
+  <!-- Skip link: keyboard users jump to the main content. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- SHARED HEADER: identical on every page. -->
+  <header class="site-header">
+    <div class="wrap header-row">
+      <!-- Logo link to the home page. -->
+      <a class="brand" href="../index.html"><img src="../images/logo.svg" alt="AutoNova, home page" width="250" height="56"></a>
+      <!-- Tools: accent colour swatches, effects switch, menu button (phones). -->
+      <div class="header-tools">
+        <!-- Group of three toggle buttons; aria-pressed shows which colour is active (set by main.js). -->
+        <div class="swatches" role="group" aria-label="Accent colour">
+          <button class="swatch" type="button" data-accent="cyan" aria-pressed="true" aria-label="Cyan accent"></button>
+          <button class="swatch" type="button" data-accent="violet" aria-pressed="false" aria-label="Violet accent"></button>
+          <button class="swatch" type="button" data-accent="lime" aria-pressed="false" aria-label="Lime accent"></button>
+        </div>
+        <!-- Effects switch: turns animations and the particle background on or off. -->
+        <button class="icon-btn effects-toggle" type="button" aria-pressed="true">Effects: On</button>
+        <!-- Menu button: shown on small screens only. -->
+        <button class="icon-btn menu-toggle" type="button" aria-controls="nav-list" aria-expanded="false">Menu</button>
+      </div>
+      <!-- Main navigation. -->
+      <nav class="main-nav" aria-label="Main">
+        <ul id="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="library.html">Library</a></li>
+          <li><a href="analyzer.html" aria-current="page">AI Analyzer</a></li>
+          <li><a href="builder.html">Builder</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="contact.html">Book a demo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <!-- Breadcrumb trail. -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li aria-current="page">AI Analyzer</li></ol></nav>
+      <p class="eyebrow">AI analyzer</p>
+      <h1>Find the work a <span class="grad">computer can do</span></h1>
+      <p class="lead">Describe a repetitive task. The analyser finds matching automations and estimates your savings.</p>
+      <!-- Fragment target: analyzer.html#how highlights this panel. -->
+      <section class="panel target-section" id="how" aria-labelledby="how-title">
+        <h2 id="how-title" style="margin-top:0">How the analysis works</h2>
+        <p>Your text is split into words and compared with the keywords of every template. More matching words = higher confidence (1 word = 50%, 3 words = 75%). Savings use your team size, hours and cost: <code>hours saved = people × hours per week × 4.33 × weighted saving</code>. It is a transparent rule-based model, not a language model.</p>
+      </section>
+      <p id="carried" class="hint" role="status"></p>
+
+      <!-- FEATURE 2 FORM. novalidate turns off the browser's pop-ups so our specific messages show. -->
+      <form class="panel" id="analyzer-form" novalidate style="margin-top:1rem">
+        <div class="field">
+          <label for="desc">Describe the repetitive task</label>
+          <textarea id="desc" rows="4" aria-describedby="desc-hint desc-error" placeholder="Example: we type invoice reminders by hand every week"></textarea>
+          <p class="hint" id="desc-hint">Use everyday words such as invoice, email, report, customer, CV or spreadsheet.</p>
+          <p class="error" id="desc-error" hidden></p>
+          <div class="btn-row" id="examples" aria-label="Example descriptions"></div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label for="team">People doing this work</label><input type="number" id="team" inputmode="numeric" min="1" max="500" value="5" aria-describedby="team-error"><p class="error" id="team-error" hidden></p></div>
+          <div class="field"><label for="hours">Hours per person per week</label><input type="number" id="hours" inputmode="numeric" min="1" max="40" value="8" aria-describedby="hours-error"><p class="error" id="hours-error" hidden></p></div>
+          <div class="field"><label for="rate">Hourly cost (¥)</label><input type="number" id="rate" inputmode="numeric" min="10" max="2000" value="120" aria-describedby="rate-error"><p class="error" id="rate-error" hidden></p></div>
+        </div>
+        <button class="btn btn--primary" type="submit" id="analyse-btn">Run analysis</button>
+      </form>
+
+      <!-- Progress text while the analyser "thinks" (announced politely). -->
+      <p class="thinking" id="thinking" role="status"></p>
+      <!-- Empty state. -->
+      <p class="notice" id="empty-notice" style="margin-top:1rem">Your analysis will appear here after you press the button.</p>
+      <!-- No-match message (focusable so JavaScript can move focus here). -->
+      <div class="notice" id="nomatch" tabindex="-1" hidden style="margin-top:1rem"><p><strong>No automation matched.</strong> Try everyday words such as “invoice”, “customer email”, “weekly report”, “CV” or “spreadsheet”, or press one of the example buttons.</p></div>
+
+      <!-- RESULT. tabindex="-1" lets JavaScript move focus here without adding it to the Tab order. -->
+      <section class="result" id="result" tabindex="-1" aria-labelledby="r-title" hidden>
+        <h2 id="r-title" style="margin-top:0">Analysis</h2>
+        <p id="r-summary"></p>
+        <div class="grid-3" id="r-stats"></div>
+        <h3 style="margin-top:1.5rem">Recommended automations</h3>
+        <div id="r-recs"></div>
+        <div class="btn-row">
+          <!-- CONNECTED SERVICE: carries the analysis id, template id, saving and payback. -->
+          <a class="btn btn--primary" id="demo-link" href="contact.html">Book a demo with this analysis</a>
+          <button class="btn" type="button" id="save-btn">Save to dashboard</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-cols">
+      <div>
+        <h2>AutoNova</h2>
+        <p>An imagined AI automation lab. This is a Web Programming course project. The smart features are rule-based and run only in your browser; all companies and numbers are sample data.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="library.html">Automation library</a></li>
+          <li><a href="analyzer.html">AI analyzer</a></li>
+          <li><a href="builder.html">Workflow builder</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Created by</h2>
+        <p>AHMMED MD KAIUM<br>Student ID 2025510423<br>Software Engineering, Class 2551801<br>© <span id="year">2026</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts at the end with defer. Order: shared data, shared behaviour, assistant widget, page script. -->
+  <script src="../js/data.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/assistant.js" defer></script>
+  <script src="../js/analyzer.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+/* ==========================================================================
+   FILE: css/style.css   (ONE shared stylesheet for all seven pages)
+   PROJECT: AutoNova - AI Automation Lab    AUTHOR: AHMMED MD KAIUM (ID 2025510423)
+   DESIGN IDEA: "Futuristic control room": deep-space background, neon accents,
+   glass panels, glowing borders, animated particle network, terminal log.
+   CONTENTS: 1 Variables  2 Base  3 Layout  4 Header  5 Buttons  6 Hero
+             7 Cards  8 Forms  9 Results  10 Builder & terminal  11 Chat widget
+             12 Footer  13 Effects (reveal, tilt)  14 Responsive  15 Reduced effects
+   ========================================================================== */
+
+/* ---------- 1. DESIGN TOKENS ---------- */
+:root {
+  /* Deep-space background colours. */
+  --bg: #050816;
+  --bg2: #0b1226;
+  /* Neon accent colours; --accent changes when the visitor picks another accent. */
+  --accent: #22d3ee;
+  --accent2: #a78bfa;
+  --accent3: #f472b6;
+  /* Text colours (all pass contrast on the dark background). */
+  --text: #e6edf7;
+  --muted: #a9b6cc;
+  /* Glass panel colours. */
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-strong: rgba(255, 255, 255, 0.10);
+  --line: rgba(255, 255, 255, 0.16);
+  /* Status colours. */
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --error: #ff8a80;
+  /* Shapes. */
+  --radius: 1rem;
+  /* Glow used around important elements, built from the current accent. */
+  --glow: 0 0 24px color-mix(in srgb, var(--accent) 45%, transparent);
+  /* Monospace font stack for labels and the terminal. */
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  /* Tells the browser this is a dark theme (form controls, scrollbars). */
+  color-scheme: dark;
+}
+/* Alternative accent palettes: chosen with the three swatch buttons in the header. */
+:root[data-accent="violet"] { --accent: #a78bfa; --accent2: #22d3ee; --accent3: #f472b6; }
+:root[data-accent="lime"]   { --accent: #a3e635; --accent2: #22d3ee; --accent3: #fbbf24; }
+
+/* ---------- 2. BASE RULES ---------- */
+/* border-box makes widths include padding/borders. */
+*, *::before, *::after { box-sizing: border-box; }
+/* Page: deep background with soft colour clouds (radial gradients). */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  /* Three glowing clouds on top of a vertical gradient. */
+  background:
+    radial-gradient(60rem 40rem at 10% -10%, color-mix(in srgb, var(--accent2) 28%, transparent), transparent 60%),
+    radial-gradient(50rem 40rem at 95% 10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+    radial-gradient(40rem 30rem at 50% 110%, color-mix(in srgb, var(--accent3) 18%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--bg), var(--bg2));
+  /* Keep the background fixed while content scrolls. */
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+/* The particle canvas sits behind everything and never blocks clicks. */
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+/* Everything else is placed above the canvas. */
+.site-header, main, .site-footer { position: relative; z-index: 1; }
+/* Headings. */
+h1, h2, h3 { line-height: 1.15; margin: 0 0 0.6rem; }
+h1 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); margin-top: 2.5rem; }
+/* Gradient text: a coloured gradient is clipped to the letter shapes. */
+.grad { background: linear-gradient(90deg, var(--accent), var(--accent2) 55%, var(--accent3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* Small uppercase label above headings. */
+.eyebrow { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.6rem; }
+/* Links. */
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:hover { color: #fff; }
+/* Images scale down. */
+img, svg { max-width: 100%; }
+/* VISIBLE KEYBOARD FOCUS: a bright double ring. */
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px var(--accent2); border-radius: 6px; }
+
+/* ---------- 3. LAYOUT HELPERS ---------- */
+.wrap { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+main { padding: 1.5rem 0 4rem; }
+.lead { font-size: 1.2rem; color: var(--muted); max-width: 46rem; }
+/* Skip link for keyboard users. */
+.skip-link { position: absolute; top: -4rem; left: 0.5rem; background: #fff; color: #050816; padding: 0.6rem 1rem; z-index: 100; font-weight: 700; }
+.skip-link:focus { top: 0.5rem; }
+/* Screen-reader-only text. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Breadcrumb trail. */
+.breadcrumb { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+.breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; }
+.breadcrumb li + li::before { content: "/"; margin-right: 0.4rem; }
+
+/* ---------- 4. HEADER AND NAVIGATION ---------- */
+/* Glass header that stays on screen. */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(5, 8, 22, 0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.header-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem 1rem; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.brand img { height: 2.6rem; width: auto; display: block; }
+.header-tools { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+/* Navigation pills. */
+.main-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.15rem; }
+.main-nav a { display: block; padding: 0.5rem 0.8rem; border-radius: 2rem; color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+.main-nav a:hover { background: var(--glass-strong); }
+/* Current page: glowing pill. */
+.main-nav a[aria-current="page"] { background: color-mix(in srgb, var(--accent) 22%, transparent); color: #fff; box-shadow: inset 0 0 0 1px var(--accent); }
+/* Small round header buttons (menu, effects). */
+.icon-btn { background: var(--glass); color: var(--text); border: 1px solid var(--line); border-radius: 2rem; padding: 0.4rem 0.8rem; font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+.icon-btn:hover { background: var(--glass-strong); }
+.menu-toggle { display: none; }
+/* The accent swatch group. */
+.swatches { display: inline-flex; gap: 0.35rem; }
+/* Each swatch is a round colour button. */
+.swatch { width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 2px solid var(--line); cursor: pointer; padding: 0; }
+/* The selected swatch gets a white ring. */
+.swatch[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 2px var(--bg), 0 0 10px #fff; }
+.swatch[data-accent="cyan"] { background: #22d3ee; }
+.swatch[data-accent="violet"] { background: #a78bfa; }
+.swatch[data-accent="lime"] { background: #a3e635; }
+
+/* ---------- 5. BUTTONS ---------- */
+/* Shared button look: glass with accent border. */
+.btn { display: inline-block; padding: 0.7rem 1.3rem; border-radius: 0.8rem; border: 1px solid var(--accent); background: var(--glass); color: var(--text); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s, background 0.15s; }
+.btn:hover { background: color-mix(in srgb, var(--accent) 20%, transparent); color: #fff; box-shadow: var(--glow); transform: translateY(-2px); }
+/* Primary: filled with a gradient. */
+.btn--primary { background: linear-gradient(90deg, var(--accent), var(--accent2)); border-color: transparent; color: #050816; }
+.btn--primary:hover { color: #050816; background: linear-gradient(90deg, var(--accent), var(--accent2)); filter: brightness(1.1); }
+/* Small variant. */
+.btn--small { padding: 0.35rem 0.8rem; font-size: 0.9rem; }
+/* Disabled look. */
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.2rem; }
+
+/* ---------- 6. HERO ---------- */
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; padding: 2.5rem 0 1rem; }
+.hero-text { flex: 1 1 24rem; }
+.hero-art { flex: 1 1 18rem; display: flex; justify-content: center; }
+/* The animated orb is an inline SVG; its rings rotate with CSS animations. */
+.orb { width: min(22rem, 100%); height: auto; filter: drop-shadow(0 0 30px color-mix(in srgb, var(--accent) 60%, transparent)); }
+.orb .ring1 { transform-origin: 150px 150px; animation: spin 18s linear infinite; }
+.orb .ring2 { transform-origin: 150px 150px; animation: spin 26s linear infinite reverse; }
+.orb .core { animation: pulse 3.5s ease-in-out infinite; transform-origin: 150px 150px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 50% { transform: scale(1.08); opacity: 0.85; } }
+/* Blinking cursor after the typed hero line. */
+.cursor { display: inline-block; width: 0.07em; height: 0.8em; background: var(--accent); margin-left: 0.08em; vertical-align: -0.05em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+/* Row of big statistics. */
+.stats { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; margin: 1.5rem 0; }
+.stats li { flex: 1 1 11rem; }
+.stat { background: var(--glass); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; text-align: center; backdrop-filter: blur(10px); }
+.stat strong { display: block; font-size: 2.1rem; font-family: var(--mono); color: var(--accent); }
+.stat span { color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- 7. CARDS AND GLASS PANELS ---------- */
+/* Generic glass panel. */
+.panel { background: var(--glass); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+/* Card list: flex container (parent). */
+.card-list { list-style: none; margin: 1.2rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem; }
+/* Card: flex child. perspective + transform vars are used by the 3D tilt effect. */
+.card { flex: 1 1 16rem; max-width: 23rem; display: flex; flex-direction: column; background: var(--glass); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.15s, box-shadow 0.2s, border-color 0.2s; }
+/* Glow on hover. */
+.card:hover { border-color: var(--accent); box-shadow: var(--glow); }
+/* Modifier: featured card has a gradient top line. */
+.card--featured { border-top: 3px solid var(--accent2); }
+.card h2, .card h3 { font-size: 1.2rem; margin: 0 0 0.4rem; }
+.card p { margin: 0 0 0.8rem; flex: 1; color: var(--muted); }
+/* Chips (badges). */
+.badge { display: inline-block; padding: 0.1rem 0.65rem; border-radius: 1rem; border: 1px solid var(--line); background: var(--glass); font-size: 0.8rem; font-family: var(--mono); margin: 0 0.3rem 0.3rem 0; }
+.badge--accent { border-color: var(--accent); color: var(--accent); }
+.meta { margin: 0 0 0.5rem !important; flex: 0 0 auto !important; }
+/* Numbered steps. */
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 1.2rem 0; display: flex; flex-wrap: wrap; gap: 1rem; }
+.steps li { counter-increment: step; flex: 1 1 13rem; background: var(--glass); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1rem 1rem 3.4rem; position: relative; }
+.steps li::before { content: counter(step); position: absolute; left: 0.8rem; top: 0.9rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #050816; text-align: center; font-weight: 800; line-height: 1.9rem; }
+/* Anchor sections highlighted by :target. */
+.target-section { scroll-margin-top: 6rem; }
+.target-section:target { border-color: var(--accent); box-shadow: var(--glow); }
+.two-col { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.two-col > * { flex: 1 1 20rem; }
+/* Clipping box for the decorative grid floor (hides the parts that stick out sideways). */
+.floor-clip { overflow: hidden; height: 8rem; margin-top: 1rem; }
+/* Perspective grid "floor" decoration under the hero. */
+.grid-floor { height: 9rem; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 35%, transparent) 0 1px, transparent 1px 3rem), repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent) 35%, transparent) 0 1px, transparent 1px 1.5rem); transform: perspective(300px) rotateX(55deg); transform-origin: top; mask-image: linear-gradient(#000, transparent); -webkit-mask-image: linear-gradient(#000, transparent); opacity: 0.6; }
+
+/* ---------- 8. FORMS ---------- */
+.field { margin-bottom: 1rem; }
+.field label, .field legend { display: block; font-weight: 700; margin-bottom: 0.3rem; padding: 0; }
+input[type="text"], input[type="email"], input[type="number"], input[type="search"], select, textarea { width: 100%; padding: 0.7rem 0.85rem; border: 1px solid var(--muted); border-radius: 0.6rem; font: inherit; color: var(--text); background: rgba(5, 8, 22, 0.7); }
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
+.hint { font-size: 0.9rem; color: var(--muted); margin: 0.2rem 0 0; }
+/* Error text with a symbol (colour is not the only cue). */
+.error { color: var(--error); font-weight: 700; margin: 0.3rem 0 0; }
+.error::before { content: "⚠ "; }
+[aria-invalid="true"] { border-color: var(--error) !important; box-shadow: 0 0 0 2px var(--error); }
+.status { font-family: var(--mono); font-size: 0.9rem; color: var(--accent); min-height: 1.6rem; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; }
+.filter-bar .field { flex: 1 1 12rem; margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0; }
+.chip[aria-pressed="true"] { background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #050816; border-color: transparent; }
+.notice { border: 1px dashed var(--muted); border-radius: var(--radius); padding: 1rem; color: var(--muted); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; }
+
+/* ---------- 9. RESULTS, BARS AND TABLES ---------- */
+.result { background: var(--glass-strong); border: 1px solid var(--accent); border-radius: var(--radius); padding: 1.5rem; margin-top: 1.5rem; box-shadow: var(--glow); backdrop-filter: blur(12px); }
+/* Confidence bars. */
+.bar { height: 0.7rem; background: rgba(255, 255, 255, 0.12); border-radius: 1rem; overflow: hidden; }
+.bar > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 0.8s ease; }
+.rec { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.rec:last-child { border-bottom: 0; }
+.rec h3 { font-size: 1.1rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+/* Progress text lines while the analyser "thinks". */
+.thinking { font-family: var(--mono); color: var(--accent); }
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--accent); font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.num { text-align: right; white-space: nowrap; }
+.list-plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.list-plain li { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; justify-content: space-between; align-items: center; background: var(--glass); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.7rem 1rem; }
+
+/* ---------- 10. WORKFLOW BUILDER AND TERMINAL ---------- */
+/* Ordered list of workflow steps. */
+.step-list { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: 0.5rem; }
+.step-list li { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; background: var(--glass); border: 1px solid var(--line); border-left: 4px solid var(--accent2); border-radius: 0.7rem; padding: 0.6rem 0.9rem; }
+.step-list li[data-kind="trigger"] { border-left-color: var(--accent); }
+.step-list li[data-kind="condition"] { border-left-color: var(--warn); }
+/* SVG flow diagram container. */
+.flow-svg { width: 100%; max-height: 28rem; }
+/* The terminal log. */
+.terminal { background: #02040c; border: 1px solid var(--accent); border-radius: var(--radius); padding: 1rem; font-family: var(--mono); font-size: 0.9rem; min-height: 12rem; max-height: 22rem; overflow: auto; box-shadow: var(--glow); }
+.terminal p { margin: 0 0 0.35rem; }
+.t-ok { color: var(--ok); }
+.t-warn { color: var(--warn); }
+.t-dim { color: var(--muted); }
+.t-ai { color: var(--accent2); }
+
+/* ---------- 11. AI ASSISTANT CHAT WIDGET ---------- */
+.chat-fab { position: fixed; right: 1rem; bottom: 1rem; z-index: 90; width: 3.4rem; height: 3.4rem; border-radius: 50%; border: 0; cursor: pointer; font-weight: 800; font-family: var(--mono); background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #050816; box-shadow: var(--glow); }
+.chat-panel { position: fixed; right: 1rem; bottom: 5.2rem; z-index: 90; width: min(24rem, calc(100vw - 2rem)); max-height: min(34rem, 70vh); display: flex; flex-direction: column; background: rgba(8, 12, 30, 0.95); border: 1px solid var(--accent); border-radius: var(--radius); box-shadow: var(--glow); backdrop-filter: blur(14px); }
+.chat-panel[hidden] { display: none; }
+.chat-head { display: flex; justify-content: space-between; align-items: center; padding: 0.7rem 1rem; border-bottom: 1px solid var(--line); font-weight: 700; }
+.chat-log { flex: 1; overflow-y: auto; padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.msg { padding: 0.55rem 0.8rem; border-radius: 0.8rem; max-width: 92%; font-size: 0.95rem; }
+.msg--bot { background: var(--glass-strong); align-self: flex-start; }
+.msg--me { background: color-mix(in srgb, var(--accent) 30%, transparent); align-self: flex-end; }
+.msg a { display: inline-block; margin: 0.2rem 0.4rem 0 0; }
+.chat-quick { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0 1rem 0.6rem; }
+.chat-form { display: flex; gap: 0.5rem; padding: 0.7rem 1rem; border-top: 1px solid var(--line); }
+.chat-form input { flex: 1; }
+
+/* ---------- 12. FOOTER ---------- */
+.site-footer { border-top: 1px solid var(--line); background: rgba(5, 8, 22, 0.8); padding: 1.5rem 0 5rem; color: var(--muted); }
+.footer-cols { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.footer-cols > div { flex: 1 1 14rem; }
+.site-footer h2 { font-size: 1rem; margin: 0 0 0.5rem; color: var(--text); }
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.site-footer p { margin: 0.3rem 0; font-size: 0.95rem; }
+
+/* ---------- 13. EFFECTS: scroll reveal ---------- */
+/* JavaScript adds .reveal to elements (so without JavaScript everything stays visible). */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s, transform 0.7s; }
+/* When scrolled into view, JavaScript adds .in. */
+.reveal.in { opacity: 1; transform: none; }
+/* Toast message. */
+.toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%) translateY(220%); background: #02040c; border: 1px solid var(--accent); color: var(--text); padding: 0.8rem 1.2rem; border-radius: var(--radius); box-shadow: var(--glow); z-index: 200; transition: transform 0.3s; max-width: 90vw; }
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ---------- 14. RESPONSIVE RULES ---------- */
+/* Phones: one-column cards, tighter paddings. */
+@media (max-width: 31rem) {
+  .card { flex-basis: 100%; max-width: none; }
+  .panel, .result { padding: 1rem; }
+  th, td { padding: 0.35rem 0.4rem; font-size: 0.85rem; }
+  .chat-panel { right: 0.5rem; bottom: 4.8rem; }
+}
+/* Tablets and phones: navigation collapses behind a Menu button. */
+@media (max-width: 52rem) {
+  .menu-toggle { display: inline-block; }
+  .header-tools { flex-basis: 100%; justify-content: space-between; }
+  .main-nav { flex-basis: 100%; order: 3; }
+  .main-nav ul { display: none; flex-direction: column; }
+  .main-nav ul.open { display: flex; }
+}
+
+/* ---------- 15. REDUCED EFFECTS ----------
+   Applies when the device asks for reduced motion OR the visitor pressed "Effects: Off". */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+:root[data-effects="off"] * { animation: none !important; transition: none !important; }
+:root[data-effects="off"] .reveal { opacity: 1; transform: none; }
+:root[data-effects="off"] #fx { display: none; }
